@@ -1,0 +1,7 @@
+.env
+enriched.json
+IOCs.txt
+__pycache__/
+*.pyc
+venv/
+.DS_Store

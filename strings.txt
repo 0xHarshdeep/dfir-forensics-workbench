@@ -1,0 +1,1 @@
+mimikatz sekurlsa abcdef0123456789abcdef0123456789 evil.example.com 203.0.113.99 https://evil.example.com/payload
