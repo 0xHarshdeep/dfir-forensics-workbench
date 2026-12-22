@@ -30,6 +30,12 @@ Focus: T1055 Process Injection (malfind), T1003 Credential Dumping (lsass), T148
 * **Launch Interactive Web Console:** `./run_dashboard.sh` (Access at [http://127.0.0.1:5003](http://127.0.0.1:5003))
 * **Full Technical Case Study Report:** [PROJECT_REPORT.md](./PROJECT_REPORT.md)
 
+## Dashboard data is a demo
+
+The workbench UI reads/counts the sample IOC output (`extracted_iocs.json` / `enriched_threat_intel.json`)
+when present and otherwise shows an empty state; the dashboard numbers are illustrative, not from a
+production case file.
+
 ## What is real and what is not
 
 **Real, verified on 2026-12-22**
