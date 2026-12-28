@@ -1,167 +1,125 @@
 # Project 3 Technical Report & Case Study
-## Enterprise Digital Forensics, Incident Response (DFIR) & Threat Intelligence Workbench
+## DFIR, IOC Enrichment & Timeline Workbench
 
 **Author:** Harshdeep Singh  
-**Domain:** Digital Forensics & Incident Response (DFIR) / Cyber Threat Intelligence (CTI) / Threat Hunting / Malware Triage  
-**Target Roles:** DFIR Analyst, Incident Responder, Threat Intelligence Analyst, Threat Hunter, Forensic Examiner  
+**Domain:** Digital Forensics & Incident Response (DFIR) / IOC extraction / Threat-intelligence enrichment / Malware triage fundamentals  
+**Target Roles:** SOC Analyst, DFIR Analyst (entry), Threat Intelligence Analyst (entry), Forensic Examiner (entry)  
 
 ---
 
 ## 1. Executive Summary
 
-When advanced threat actors bypass perimeter defenses, rapid triage and evidence preservation dictate the difference between minor containment and catastrophic enterprise compromise. This project establishes an end-to-end DFIR investigation framework and automated Cyber Threat Intelligence (CTI) enrichment pipeline modeled strictly after the **NIST SP 800-61 Rev 2 Computer Security Incident Handling Guide**.
+This project is a lightweight DFIR workflow workbench built around four small, inspectable components:
 
-The investigation simulates and dissects a sophisticated multi-stage intrusion on a finance workstation (`WS-FIN-04`), involving spear-phishing, in-memory Cobalt Strike Beacon DLL injection, and active Command & Control (C2) beaconing. The project combines memory forensics via Volatility 3, custom YARA memory hunting rules, an automated regex Indicators of Compromise (IOC) extractor (`scripts/ioc_extractor.py`), and a CTI correlation engine (`scripts/threat_enricher.py`) that calculates risk scores (0–100) and maps adversary tactics to the MITRE ATT&CK enterprise matrix.
+- A regex IOC extractor with optional VirusTotal and AbuseIPDB enrichment (`tools/ioc_extractor.py`).
+- A CSV timeline normalizer that merges dated artifact exports into one sorted CSV (`tools/timeline_builder.py`).
+- One generic YARA triage rule for ransomware/Mimikatz/encoded-PowerShell artifacts (`yara/malware_detect.yar`).
+- A procedure runbook, a NIST SP 800-61r2 report template, and a local Flask demo UI.
 
----
-
-## 2. Visual Proof of Execution
-
-![DFIR Investigation & Threat Intel Workbench](docs/screenshots/dfir_investigation_ui.jpg)
-*Figure 3.1: Live view of the DFIR Threat Intel Workbench showcasing the Cobalt Strike Beacon memory injection analysis (PID 4012), IOC timeline, CTI reputation scoring engine (92/100 Malicious), and NIST SP 800-61 incident response lifecycle status.*
+The repository is a lab/demonstration toolkit, not a completed real-world incident investigation. All sample IOC values are documentation-range or placeholder values, and no real malware memory image is checked in.
 
 ---
 
-## 3. How It Works: Technical Deep Dive
+## 2. Repository Layout
 
-```
-Compromised Endpoint (WS-FIN-04)
-         │
-         ├─── Physical Memory Dump (WinPmem: memdump.raw)
-         └─── Live Triage Disk Artifacts (KAPE: $MFT, Prefetch, Registry)
-                         │
-                         ▼
-┌─────────────────────────────────────────────────────────────┐
-│          Forensic Artifact Analysis & Deep Triage           │
-├─────────────────────────────────────────────────────────────┤
-│  1. Memory Forensics (Volatility 3):                        │
-│     - windows.pslist / psscan -> Identifies hidden PID 4012 │
-│     - windows.malfind -> Uncovers unbacked executable RWX   │
-│     - windows.netscan -> Maps TCP beacon to 45.33.32.156    │
-│                                                             │
-│  2. Signature & Heuristic Scanning (YARA):                  │
-│     - adversary_signatures.yar detects Cobalt Strike stager │
-└──────────────────────────────┬──────────────────────────────┘
-                               │ Extracted Strings & Binaries
-                               ▼
-┌─────────────────────────────────────────────────────────────┐
-│     Automated IOC Extraction (scripts/ioc_extractor.py)     │
-│                                                             │
-│  - High-precision Regex parsing: IPv4, SHA256, MD5, Domains │
-│  - Captures Registry Persistence Run keys                   │
-│  - Exports normalized extracted_iocs.json                   │
-└──────────────────────────────┬──────────────────────────────┘
-                               │
-                               ▼
-┌─────────────────────────────────────────────────────────────┐
-│     Threat Intel Enrichment (scripts/threat_enricher.py)    │
-│                                                             │
-│  - Evaluates threat feeds & assigns Risk Score (0 - 100)    │
-│  - Maps artifacts to MITRE ATT&CK (T1055, T1071, T1566)     │
-│  - Attributes actor tooling (FIN7 / Wizard Spider / APT29)  │
-│  - Exports structured enriched_threat_intel.json            │
-└──────────────────────────────┬──────────────────────────────┘
-                               │
-                               ▼
-┌─────────────────────────────────────────────────────────────┐
-│       Formal Incident Deliverable (NIST SP 800-61 Rev 2)    │
-│                                                             │
-│  - Evidence Chain of Custody (SHA-256 verification)         │
-│  - Chronological Root Cause Timeline & Containment Actions  │
-│  - Post-Incident Lessons Learned & Hardening Roadmap        │
-└─────────────────────────────────────────────────────────────┘
-```
-
-### Layer 1: Memory Forensics (Volatility 3 Architecture)
-Using physical memory images captured with WinPmem:
-* **Process Enumeration (`windows.pslist`, `windows.psscan`):** Discovered `powershell.exe` operating under PID 4012 with an illegitimate parent hierarchy.
-* **In-Memory Injection Detection (`windows.malfind`):** Scanned virtual memory descriptors for memory blocks flagged as `PAGE_EXECUTE_READWRITE` (RWX) without backing disk binaries. The memory dump revealed the characteristic `MZ` header (`0x4D5A`) of a reflective loader DLL.
-* **Network Sockets Correlation (`windows.netscan`):** Mapped PID 4012 to an active, established outbound TCP connection targeting `45.33.32.156:4444`.
-
-### Layer 2: YARA Adversary Hunting (`rules/adversary_signatures.yar`)
-Authored modular YARA detection rules targeting adversary tool signatures:
-* `Cobalt_Strike_Beacon_In_Memory`: Matches beacon watermark strings (`%s as %s\%s: %d`, `beacon.x64.dll`), specific XOR decoding loops, and reflective loading stagers.
-* `Suspicious_PowerShell_WebCradle`: Flags execution of `Net.WebClient.DownloadString`, hidden window execution styles (`-w hidden`), and Base64 encoded payload strings.
-
-### Layer 3: Automated IOC Extraction (`scripts/ioc_extractor.py`)
-Processes raw forensic dumps, text artifacts, and incident tickets to extract high-confidence indicators using RFC-compliant regular expressions:
-* Validates IPv4 boundary conditions (excluding loopbacks and internal LANs).
-* Extracts SHA-256 and MD5 cryptographic hashes.
-* Discovers fully qualified domain names (FQDNs) and suspicious Windows Registry persistence keys (`HKLM\Software\Microsoft\Windows\CurrentVersion\Run`).
-
-### Layer 4: Automated Threat Enrichment & MITRE ATT&CK Mapping (`scripts/threat_enricher.py`)
-Ingests extracted IOCs and performs intelligence correlation:
-* Computes threat reputation scores ($0 - 100$) based on known infrastructure history, Tor exit node lists, and malware hashes.
-* Automatically maps artifacts to MITRE ATT&CK Enterprise tactics:
-  - `45.33.32.156`: Scored **92/100 (Malicious)** $\rightarrow$ Attributed to C2 Infrastructure (T1071.001).
-  - `2c5a1e38b37c...`: Scored **100/100 (Malicious)** $\rightarrow$ Identified as Cobalt Strike Beacon DLL (T1055).
-  - `darknet-c2-update.xyz`: Scored **95/100 (Malicious)** $\rightarrow$ Identified as Phishing Staging Host (T1566.002).
-
----
-
-## 4. Execution Evidence & Terminal Logs
-
-### IOC Extraction & Enrichment Pipeline Execution:
 ```text
-[*] Processing demonstration memory artifact strings...
-
-============================================================
-           DFIR ARTIFACT IOC EXTRACTION SUMMARY           
-============================================================
-[*] IPV4 (2 found):
-    - 185.220.101.5
-    - 45.33.32.156
-[*] SHA256 (1 found):
-    - 2c5a1e38b37c6d66e7456d3570df3312b9d033f20b335260195e0c50e24177d8
-[*] MD5 (1 found):
-    - 44d88612fea8a8f36de82e1278abb02f
-[*] DOMAIN (2 found):
-    - bad-actor-cdn.biz
-    - darknet-c2-update.xyz
-[*] REGISTRY_KEYS (1 found):
-    - HKLM\Software\Microsoft\Windows\CurrentVersion\Run
-============================================================
-[+] Output exported to: extracted_iocs.json
-
-=================================================================
-          THREAT INTELLIGENCE REPUTATION ENRICHMENT          
-=================================================================
-[MALICIOUS] (98/100) IPV4: 185.220.101.5
-   Classification: Tor Exit Node / Scanner
-   Attributed Actor: Undetermined / Cybercrime | MITRE TTP: T1090 (Proxy / Tor)
-
-[MALICIOUS] (92/100) IPV4: 45.33.32.156
-   Classification: Malicious C2 Server
-   Attributed Actor: APT29 (Cozy Bear) | MITRE TTP: T1071.001 (Web Protocols C2)
-
-[MALICIOUS] (100/100) SHA256: 2c5a1e38b37c6d66e7456d3570df3312b9d033f20b335260195e0c50e24177d8
-   Classification: Cobalt Strike Beacon DLL
-   Attributed Actor: FIN7 / Wizard Spider | MITRE TTP: T1055 (Process Injection)
-
-[MALICIOUS] (95/100) DOMAIN: darknet-c2-update.xyz
-   Classification: Active Phishing & Staging Host
-   Attributed Actor: Unknown Malicious | MITRE TTP: T1566.002 (Spearphishing Link)
-
-=================================================================
-[+] Enriched intelligence exported to: enriched_threat_intel.json
+dfir-forensics-workbench/
+├── tools/ioc_extractor.py          # IOC extraction + optional VT/AbuseIPDB enrichment
+├── tools/timeline_builder.py       # Merge/sort CSV artifact exports into timeline.csv
+├── yara/malware_detect.yar         # One generic lab YARA rule
+├── volatility/triage_runbook.sh    # Volatility 3 command checklist
+├── reports/IR_Report_Template_NIST800-61.md
+├── dashboard/app.py                # Flask demo console (port 5003)
+├── strings.txt                     # One-line synthetic sample input
+└── docs/screenshots/               # UI screenshots from the local Flask demo
 ```
 
 ---
 
-## 5. Formal Incident Deliverable: NIST SP 800-61 Rev 2
-The incident response lifecycle is fully documented in `reports/NIST_SP_800-61_Incident_Report.md`:
-1. **Preparation:** Maintained cryptographic baseline and forensic tool suites (WinPmem, Volatility 3, YARA).
-2. **Detection & Analysis:** Correlation of network telemetry with volatile memory artifacts confirming reflective DLL injection.
-3. **Containment:** Network-layer isolation of `WS-FIN-04` via perimeter firewall rules and host EDR quarantine, containing adversary dwell time to under 1 minute.
-4. **Eradication & Recovery:** Token invalidation, registry persistence removal, host reimaging from verified golden image.
-5. **Post-Incident Activity:** Formal root-cause analysis, implementation of WDAC (Windows Defender Application Control) application whitelisting, and department-wide security hygiene refresh.
+## 3. What Each Component Actually Does
+
+### 3.1 IOC Extractor + Enrichment (`tools/ioc_extractor.py`)
+
+- Extracts MD5, SHA1 and SHA256 hex strings, IPv4 addresses, domains (limited TLD list), and HTTP(S) URLs from a text file.
+- Filters IPv4 candidates with `ipaddress` to exclude loopback, multicast and reserved addresses.
+- Writes `enriched.json` and `IOCs.txt`.
+- VirusTotal (`/api/v3/files/<hash>`) and AbuseIPDB (`/api/v2/check`) lookups run only when API keys are supplied via `--vt-key` / `--abuse-key` or `VT_KEY` / `ABUSE_KEY` environment variables. Without keys, the `vt` and `abuse` sections remain `{}`.
+- If `--vt-key` or `--abuse-key` starts with `paste-your-`, it is treated as empty.
+
+### 3.2 Timeline Builder (`tools/timeline_builder.py`)
+
+- Input: one or more CSV files exported from triage tools (Prefetch, MFT, EVTX, etc.).
+- Picks the first available timestamp column from `EventTime`, `Created`, `Created0x10`, `Modified`, `LastWrite`, `Timestamp`, `Time`, `Date`.
+- Parses a small set of common date formats plus ISO timestamps, sorts all rows chronologically, and writes `timeline.csv` with source filename and timestamp columns.
+- It does not parse raw forensic images or collect artifacts itself; it expects CSVs to be provided.
+
+### 3.3 YARA Rule (`yara/malware_detect.yar`)
+
+Contains one rule, `Ransomware_Generic_Lab`, with string groups for:
+
+- Ransomware notes / shadow-copy deletion (`.onion`, `YOUR FILES HAVE BEEN ENCRYPTED`, `vssadmin delete shadows`).
+- Mimikatz indicators (`mimikatz`, `sekurlsa::logonpasswords`, `Invoke-Mimikatz`).
+- Base64 PowerShell (`FromBase64String`) and private-range HTTP C2 strings.
+
+Condition requires two matching strings from a group or three overall. It is a generic lab triage rule, not a family-specific Cobalt Strike signature.
+
+### 3.4 Runbook and Report Template
+
+- `volatility/triage_runbook.sh` lists Volatility 3 commands for process, injection, network, credential and persistence triage, plus a YARA sweep command.
+- `reports/IR_Report_Template_NIST800-61.md` is a blank markdown template covering executive summary, chain of custody, timeline, IOCs, containment/recovery, and lessons learned.
+
+### 3.5 Flask Demo Dashboard
+
+- `dashboard/app.py` serves `dashboard/templates/index.html` on port 5003.
+- The template is a static illustrative UI mockup; values shown in the cards (PID 4012, 92/100 scores, named actors) are demo placeholders, not results computed from the repo's sample data.
+- The `/api/run-pipeline` endpoint invokes `tools/ioc_extractor.py` on `strings.txt` and refreshes `enriched.json`.
 
 ---
 
-## 6. Interview Talking Points & Strategic Answers
+## 4. Verified Sample Run
 
-* **Question:** *"Walk me through how you investigate a potential Cobalt Strike or memory injection alert on a Windows workstation."*
-  * **Answer:** *"First, I initiate non-destructive evidence preservation by acquiring a physical memory dump using WinPmem and preserving the evidence hash. Using Volatility 3, I run `windows.pslist` and `windows.psscan` to detect hidden or unlinked processes. Next, I execute `windows.malfind` to identify memory pages marked with `PAGE_EXECUTE_READWRITE` permissions lacking disk file associations. When suspicious memory buffers are located, I dump the memory region and run custom YARA rules targeting reflective loader stagers and beacon configurations. Finally, I correlate active network sockets using `windows.netscan` to tie the injected process to external C2 IP addresses for immediate firewall containment."*
+Input: `strings.txt`
 
-* **Question:** *"How does Cyber Threat Intelligence (CTI) add value during an active incident response?"*
-  * **Answer:** *"CTI transforms isolated indicators (IPs, hashes, domains) into actionable context. In this project, when the socket connection to `45.33.32.156` was extracted, our CTI enrichment engine identified its association with known C2 infrastructure and attributed the payload hash to Cobalt Strike tooling. This insight immediately informs incident responders of adversary capabilities (e.g., lateral movement, credential harvesting), enabling the team to proactively search for associated TTPs across other domain controllers and endpoints."*
+```text
+mimikatz sekurlsa abcdef0123456789abcdef0123456789 evil.example.com 203.0.113.99 https://evil.example.com/payload
+```
+
+Extraction result from `tools/ioc_extractor.py`:
+
+```json
+{
+  "hashes": ["abcdef0123456789abcdef0123456789"],
+  "ips": ["203.0.113.99"],
+  "urls": ["https://evil.example.com/payload"],
+  "domains": ["evil.example.com"]
+}
+```
+
+With API keys supplied locally, AbuseIPDB returned a live response for the documentation-range IP `203.0.113.99` (`abuse_score: 0`, `usage: "Reserved"`), proving the enrichment call path works; VirusTotal returned `{}` for the synthetic hash `abcdef...`. These are sample/placeholder indicators, not evidence of a real incident.
+
+Command:
+
+```bash
+python tools/ioc_extractor.py --input strings.txt --out enriched.json
+python tools/timeline_builder.py --csv prefetch.csv mft.csv evtx.csv --out timeline.csv
+yara yara/malware_detect.yar -r /mnt/evidence/
+```
+
+---
+
+## 5. Limitations and Non-Claims
+
+- **No real malware memory image is included.** `strings.txt` is a one-line synthetic sample containing RFC 5737 / `example.com` placeholders and an illustrative hex hash.
+- **No named intrusion or adversary attribution is established.** The dashboard mockup text is illustrative UI only; the project does not attribute activity to APT29, FIN7 or any other actor.
+- **No real Cobalt Strike analysis is present.** The YARA file contains one generic lab rule; there is no beacon/XOR signature pack or real memory dump.
+- **Threat-intelligence enrichment is API-key gated and demonstrated on placeholder indicators only.**
+- **Timeline builder is a CSV normalizer**, not a full artifact parser.
+- **Dashboard is a static Flask demo UI**, not a live forensic console.
+
+---
+
+## 6. Interview-Ready Summary
+
+- "I built a small DFIR utility set: an IOC extractor that pulls hashes, IPs, domains and URLs from text dumps and optionally enriches them through VirusTotal and AbuseIPDB, a CSV timeline normalizer, and one generic YARA triage rule."
+- "I validated the extractor on a synthetic sample with placeholder indicators; AbuseIPDB enrichment worked against the documentation-range IP and returned Reserved/0, while VirusTotal had no record for the synthetic hash."
+- "I want to be clear about scope: the repo is a lab toolkit with templates and a demo UI, not a completed live incident investigation."

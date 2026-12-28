@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """
-Enterprise Digital Forensics, Incident Response (DFIR) & Threat Intel Workbench
-Live interactive dashboard displaying Volatility 3 memory artifacts,
-in-memory Cobalt Strike Beacon analysis, automated IOC extraction, CTI reputation scoring,
-and NIST SP 800-61 Rev 2 incident lifecycle tracking.
+DFIR IOC Extraction Demo Console (static UI mockup).
+Reads sample IOC output (IOCs.txt / enriched.json) produced by tools/ioc_extractor.py.
+Template cards contain illustrative demo values only, not a real investigation.
 """
 
 import os
@@ -15,15 +14,15 @@ app = Flask(__name__)
 
 BASE_DIR = os.path.dirname(__file__)
 PARENT_DIR = os.path.join(BASE_DIR, "..")
-IOCS_FILE = os.path.join(PARENT_DIR, "extracted_iocs.json")
-ENRICHED_FILE = os.path.join(PARENT_DIR, "enriched_threat_intel.json")
+IOCS_FILE = os.path.join(PARENT_DIR, "IOCs.txt")
+ENRICHED_FILE = os.path.join(PARENT_DIR, "enriched.json")
 
 def load_data():
-    iocs = {}
-    enriched = []
+    iocs = []
+    enriched = {}
     if os.path.exists(IOCS_FILE):
         with open(IOCS_FILE, "r") as f:
-            iocs = json.load(f)
+            iocs = [line.strip() for line in f if line.strip()]
     if os.path.exists(ENRICHED_FILE):
         with open(ENRICHED_FILE, "r") as f:
             enriched = json.load(f)
@@ -42,14 +41,16 @@ def get_data():
 @app.route("/api/run-pipeline", methods=["POST"])
 def run_pipeline():
     try:
-        extractor = os.path.join(PARENT_DIR, "scripts", "ioc_extractor.py")
-        enricher = os.path.join(PARENT_DIR, "scripts", "threat_enricher.py")
-        res1 = subprocess.run(["python3", extractor], capture_output=True, text=True)
-        res2 = subprocess.run(["python3", enricher], capture_output=True, text=True)
+        extractor = os.path.join(PARENT_DIR, "tools", "ioc_extractor.py")
+        res = subprocess.run(
+            ["python3", extractor, "--input", "strings.txt", "--out", "enriched.json"],
+            cwd=PARENT_DIR, capture_output=True, text=True
+        )
         iocs, enriched = load_data()
         return jsonify({
-            "status": "success",
-            "output": res1.stdout + "\n" + res2.stdout,
+            "status": "success" if res.returncode == 0 else "error",
+            "output": res.stdout + res.stderr,
+            "exit_code": res.returncode,
             "iocs": iocs,
             "enriched": enriched
         })
