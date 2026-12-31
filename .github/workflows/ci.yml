@@ -1,0 +1,24 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest -q
+      - name: Rebuild demo case and verify custody
+        run: |
+          rm -rf cases/demo/output cases/demo/manifest.json cases/demo/custody.jsonl
+          python -m dfir --case cases/demo init
+          python -m dfir --case cases/demo extract
+          python -m dfir --case cases/demo timeline
+          python -m dfir --case cases/demo yara
+          python -m dfir --case cases/demo volatility --json cases/demo-reference/pslist.json
+          python -m dfir --case cases/demo strings
+          python -m dfir --case cases/demo report
+          python -m dfir --case cases/demo verify
