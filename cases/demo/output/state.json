@@ -1,0 +1,310 @@
+{
+  "case": "demo",
+  "created_at": "2026-12-31T07:28:39.479069+00:00",
+  "evidence_files": [
+    "audit.log",
+    "conn.log",
+    "events.xml",
+    "memory-sample.raw",
+    "mft.csv",
+    "sysmon.jsonl"
+  ],
+  "updated_at": "2026-12-31T07:28:41.181330+00:00",
+  "ioc_summary": {
+    "hashes": {
+      "md5": [
+        "d41d8cd98f00b204e9800998ecf8427e"
+      ]
+    },
+    "ips": [
+      "203.0.113.99"
+    ],
+    "ipv4": [
+      "203.0.113.99"
+    ],
+    "ipv6": [],
+    "urls": [
+      "http://evil.example.com/stage2",
+      "http://schemas.microsoft.com/win/2004/08/events/event",
+      "https://evil.example.com/payload.bin"
+    ],
+    "domains": [
+      "evil.example.com",
+      "schemas.microsoft.com"
+    ],
+    "emails": [],
+    "cves": [],
+    "count": 7
+  },
+  "ioc_files": [
+    {
+      "file": "audit.log",
+      "count": 3,
+      "iocs": {
+        "hashes": {},
+        "ips": [
+          "203.0.113.99"
+        ],
+        "ipv4": [
+          "203.0.113.99"
+        ],
+        "ipv6": [],
+        "urls": [
+          "http://evil.example.com/stage2"
+        ],
+        "domains": [
+          "evil.example.com"
+        ],
+        "emails": [],
+        "cves": [],
+        "count": 3
+      }
+    },
+    {
+      "file": "conn.log",
+      "count": 1,
+      "iocs": {
+        "hashes": {},
+        "ips": [
+          "203.0.113.99"
+        ],
+        "ipv4": [
+          "203.0.113.99"
+        ],
+        "ipv6": [],
+        "urls": [],
+        "domains": [],
+        "emails": [],
+        "cves": [],
+        "count": 1
+      }
+    },
+    {
+      "file": "events.xml",
+      "count": 2,
+      "iocs": {
+        "hashes": {},
+        "ips": [],
+        "ipv4": [],
+        "ipv6": [],
+        "urls": [
+          "http://schemas.microsoft.com/win/2004/08/events/event"
+        ],
+        "domains": [
+          "schemas.microsoft.com"
+        ],
+        "emails": [],
+        "cves": [],
+        "count": 2
+      }
+    },
+    {
+      "file": "memory-sample.raw",
+      "count": 4,
+      "iocs": {
+        "hashes": {
+          "md5": [
+            "d41d8cd98f00b204e9800998ecf8427e"
+          ]
+        },
+        "ips": [
+          "203.0.113.99"
+        ],
+        "ipv4": [
+          "203.0.113.99"
+        ],
+        "ipv6": [],
+        "urls": [
+          "https://evil.example.com/payload.bin"
+        ],
+        "domains": [
+          "evil.example.com"
+        ],
+        "emails": [],
+        "cves": [],
+        "count": 4
+      }
+    },
+    {
+      "file": "mft.csv",
+      "count": 0,
+      "iocs": {
+        "hashes": {},
+        "ips": [],
+        "ipv4": [],
+        "ipv6": [],
+        "urls": [],
+        "domains": [],
+        "emails": [],
+        "cves": [],
+        "count": 0
+      }
+    },
+    {
+      "file": "sysmon.jsonl",
+      "count": 0,
+      "iocs": {
+        "hashes": {},
+        "ips": [],
+        "ipv4": [],
+        "ipv6": [],
+        "urls": [],
+        "domains": [],
+        "emails": [],
+        "cves": [],
+        "count": 0
+      }
+    }
+  ],
+  "timeline_count": 8,
+  "yara_results": [
+    {
+      "file": "audit.log",
+      "matches": []
+    },
+    {
+      "file": "conn.log",
+      "matches": []
+    },
+    {
+      "file": "events.xml",
+      "matches": [
+        {
+          "rule": "Encoded_PowerShell",
+          "meta": {
+            "description": "PowerShell encoded command / download cradle",
+            "author": "DFIR Workbench",
+            "severity": "medium"
+          },
+          "strings": [
+            "$enc"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "memory-sample.raw",
+      "matches": [
+        {
+          "rule": "Ransomware_Generic",
+          "meta": {
+            "description": "Ransomware / credential-dump strings (T1486, T1003)",
+            "author": "DFIR Workbench",
+            "severity": "high"
+          },
+          "strings": [
+            "$ransom_note",
+            "$vss_delete",
+            "$mimikatz",
+            "$sekurlsa"
+          ]
+        },
+        {
+          "rule": "Encoded_PowerShell",
+          "meta": {
+            "description": "PowerShell encoded command / download cradle",
+            "author": "DFIR Workbench",
+            "severity": "medium"
+          },
+          "strings": [
+            "$enc_wide"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mft.csv",
+      "matches": []
+    },
+    {
+      "file": "sysmon.jsonl",
+      "matches": []
+    }
+  ],
+  "strings": [
+    {
+      "file": "audit.log",
+      "size_bytes": 184,
+      "sha256": "9f7e04437476d11c23f97b5b7f284dd66708e09bcb30c4bcf169ea3b68cc42d4",
+      "ascii_count": 2,
+      "utf16_count": 0
+    },
+    {
+      "file": "conn.log",
+      "size_bytes": 178,
+      "sha256": "1d65f9fae81bb7a7c3d753538c0d4f7c4fb2806abf343d8dff0dda1ac1c9f2fb",
+      "ascii_count": 19,
+      "utf16_count": 0
+    },
+    {
+      "file": "events.xml",
+      "size_bytes": 390,
+      "sha256": "680de17d64b4ee47fb6bd3f452b9b393067d845c568430cc063ccd7a2f710ae9",
+      "ascii_count": 5,
+      "utf16_count": 0
+    },
+    {
+      "file": "memory-sample.raw",
+      "size_bytes": 281,
+      "sha256": "8bde50c0700ea56f0e684f20ea6d645a9c126bb29089946ba38bc284c5621558",
+      "ascii_count": 5,
+      "utf16_count": 1
+    },
+    {
+      "file": "mft.csv",
+      "size_bytes": 127,
+      "sha256": "8d90ee5cab64ccbd4ab76835e3ffab88a4b8c1ae0c57b333e34b71547e3fab94",
+      "ascii_count": 3,
+      "utf16_count": 0
+    },
+    {
+      "file": "sysmon.jsonl",
+      "size_bytes": 322,
+      "sha256": "87b3d4053a556f71b4a774ed12cbc13e9e03bca2979ad10e78c6d217244e642e",
+      "ascii_count": 2,
+      "utf16_count": 0
+    }
+  ],
+  "verification": {
+    "manifest": {
+      "ok": true,
+      "missing": [],
+      "added": [],
+      "changed": [],
+      "checked": 6
+    },
+    "custody": {
+      "ok": true,
+      "checked": 7,
+      "broken_at": null
+    },
+    "ok": true
+  },
+  "volatility": {
+    "rows": 5,
+    "alerts": [
+      {
+        "pid": 1234,
+        "name": "powershell.exe",
+        "cmdline": "powershell -enc SQBFAFgA",
+        "reason": "encoded PowerShell",
+        "severity": "HIGH"
+      },
+      {
+        "pid": 2222,
+        "name": "rundll32.exe",
+        "cmdline": "rundll32 comsvcs.dll, MiniDump 624 lsass.dmp full",
+        "reason": "LSASS dump via comsvcs",
+        "severity": "HIGH"
+      },
+      {
+        "pid": 3300,
+        "name": "mimikatz.exe",
+        "cmdline": "mimikatz sekurlsa::logonpasswords",
+        "reason": "credential dumping tooling",
+        "severity": "HIGH"
+      }
+    ],
+    "process_count": 4
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "file": "events.xml",
+  "size_bytes": 390,
+  "sha256": "680de17d64b4ee47fb6bd3f452b9b393067d845c568430cc063ccd7a2f710ae9",
+  "ascii_count": 5,
+  "utf16_count": 0,
+  "ascii": [
+    "<?xml version=\"1.0\"?>",
+    "<Events xmlns=\"http://schemas.microsoft.com/win/2004/08/events/event\">",
+    "  <Event><System><EventID>4688</EventID><TimeCreated SystemTime=\"2026-12-27T10:00:05.000Z\"/><Computer>HOST01</Computer></System>",
+    "  <EventData><Data Name=\"NewProcessName\">C:\\Windows\\System32\\powershell.exe</Data><Data Name=\"CommandLine\">powershell -enc SQBFAFgA</Data></EventData></Event>",
+    "</Events>"
+  ],
+  "utf16": []
+}

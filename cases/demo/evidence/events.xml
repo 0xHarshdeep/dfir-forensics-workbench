@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<Events xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <Event><System><EventID>4688</EventID><TimeCreated SystemTime="2026-12-27T10:00:05.000Z"/><Computer>HOST01</Computer></System>
+  <EventData><Data Name="NewProcessName">C:\Windows\System32\powershell.exe</Data><Data Name="CommandLine">powershell -enc SQBFAFgA</Data></EventData></Event>
+</Events>

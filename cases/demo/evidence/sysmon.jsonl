@@ -1,0 +1,2 @@
+{"UtcTime":"2026-12-27 10:00:02","Image":"C:\\Windows\\System32\\powershell.exe","CommandLine":"powershell -NoP -enc SQBFAFgA","User":"CORP\\bob"}
+{"UtcTime":"2026-12-27 10:00:04","Image":"C:\\Windows\\System32\\rundll32.exe","CommandLine":"rundll32 comsvcs.dll, MiniDump 624 C:\\Temp\\lsass.dmp full","User":"CORP\\bob"}

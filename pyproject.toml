@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dfir-workbench"
+version = "1.0.0"
+description = "DFIR workbench: IOC extraction, timeline normalisation, custody, YARA-lite, Volatility ingest"
+requires-python = ">=3.11"
+dependencies = ["Flask>=3.0", "requests>=2.31"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+dfir = "dfir.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dfir*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

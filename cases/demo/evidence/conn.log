@@ -1,0 +1,4 @@
+#separator \x09
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto
+#types	time	string	addr	port	addr	port	enum
+1798365601.000000	C1	10.0.0.5	50000	203.0.113.99	443	tcp

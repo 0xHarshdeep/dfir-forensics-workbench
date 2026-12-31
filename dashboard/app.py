@@ -1,61 +1,63 @@
 #!/usr/bin/env python3
-"""
-DFIR IOC Extraction Demo Console (static UI mockup).
-Reads sample IOC output (IOCs.txt / enriched.json) produced by tools/ioc_extractor.py.
-Template cards contain illustrative demo values only, not a real investigation.
-"""
+"""Live DFIR console: reads a case workspace (default cases/demo) and triggers real analysis."""
+from __future__ import annotations
 
-import os
 import json
-import subprocess
-from flask import Flask, render_template, jsonify, request
+import os
+from pathlib import Path
 
-app = Flask(__name__)
+from flask import Flask, jsonify, render_template, request
 
-BASE_DIR = os.path.dirname(__file__)
-PARENT_DIR = os.path.join(BASE_DIR, "..")
-IOCS_FILE = os.path.join(PARENT_DIR, "IOCs.txt")
-ENRICHED_FILE = os.path.join(PARENT_DIR, "enriched.json")
+ROOT = Path(__file__).resolve().parents[1]
+APP = Flask(__name__, template_folder=str(Path(__file__).resolve().parent / "templates"))
 
-def load_data():
-    iocs = []
-    enriched = {}
-    if os.path.exists(IOCS_FILE):
-        with open(IOCS_FILE, "r") as f:
-            iocs = [line.strip() for line in f if line.strip()]
-    if os.path.exists(ENRICHED_FILE):
-        with open(ENRICHED_FILE, "r") as f:
-            enriched = json.load(f)
-    return iocs, enriched
 
-@app.route("/")
+def case_dir() -> Path:
+    return Path(os.environ.get("DFIR_CASE", ROOT / "cases" / "demo")).resolve()
+
+
+@APP.route("/")
 def index():
-    iocs, enriched = load_data()
-    return render_template("index.html", iocs=iocs, enriched=enriched)
+    from dfir.case import Case
+    case = Case(case_dir())
+    state = case.load_state()
+    return render_template("index.html", state=state,
+                           has_report=(case.out / "IR_Report.md").exists())
 
-@app.route("/api/data")
-def get_data():
-    iocs, enriched = load_data()
-    return jsonify({"iocs": iocs, "enriched": enriched})
 
-@app.route("/api/run-pipeline", methods=["POST"])
-def run_pipeline():
-    try:
-        extractor = os.path.join(PARENT_DIR, "tools", "ioc_extractor.py")
-        res = subprocess.run(
-            ["python3", extractor, "--input", "strings.txt", "--out", "enriched.json"],
-            cwd=PARENT_DIR, capture_output=True, text=True
-        )
-        iocs, enriched = load_data()
-        return jsonify({
-            "status": "success" if res.returncode == 0 else "error",
-            "output": res.stdout + res.stderr,
-            "exit_code": res.returncode,
-            "iocs": iocs,
-            "enriched": enriched
-        })
-    except Exception as e:
-        return jsonify({"status": "error", "message": str(e)})
+@APP.route("/api/state")
+def api_state():
+    from dfir.case import Case
+    case = Case(case_dir())
+    state = case.load_state()
+    state["report_exists"] = (case.out / "IR_Report.md").exists()
+    return jsonify(state)
+
+
+@APP.route("/api/run", methods=["POST"])
+def api_run():
+    from dfir.case import Case
+    step = (request.get_json(silent=True) or {}).get("step", "all")
+    case = Case(case_dir())
+    messages = []
+    if step in ("all", "extract"):
+        payload = case.extract()
+        messages.append(f"extracted {payload['iocs']['count']} IOCs")
+    if step in ("all", "timeline"):
+        events = case.timeline()
+        messages.append(f"built timeline with {len(events)} events")
+    if step in ("all", "yara"):
+        rules = ROOT / "yara" / "malware_detect.yar"
+        results = case.yara(rules)
+        messages.append(f"yara matches: {sum(len(r['matches']) for r in results)}")
+    if step in ("all", "report"):
+        path = case.report()
+        messages.append(f"wrote {path.name}")
+    if step in ("all", "verify"):
+        result = case.verify()
+        messages.append(f"verification ok={result['ok']}")
+    return jsonify({"status": "ok", "messages": messages, "state": case.load_state()})
+
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5003, debug=False)
+    APP.run(host="0.0.0.0", port=5003, debug=False)

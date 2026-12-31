@@ -1,0 +1,28 @@
+[
+  {
+    "PID": 4,
+    "ImageFileName": "System",
+    "CmdLine": ""
+  },
+  {
+    "PID": 1234,
+    "ImageFileName": "powershell.exe",
+    "CmdLine": "powershell -enc SQBFAFgA"
+  },
+  {
+    "PID": 2222,
+    "ImageFileName": "rundll32.exe",
+    "CmdLine": "rundll32 comsvcs.dll, MiniDump 624 lsass.dmp full"
+  },
+  {
+    "PID": 3300,
+    "ImageFileName": "mimikatz.exe",
+    "CmdLine": "mimikatz sekurlsa::logonpasswords"
+  },
+  {
+    "Proto": "TCP",
+    "LocalAddr": "10.0.0.5",
+    "ForeignAddr": "203.0.113.99",
+    "ForeignPort": 4444
+  }
+]

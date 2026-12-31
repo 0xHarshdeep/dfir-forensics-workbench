@@ -1,0 +1,29 @@
+{
+  "file": "conn.log",
+  "size_bytes": 178,
+  "sha256": "1d65f9fae81bb7a7c3d753538c0d4f7c4fb2806abf343d8dff0dda1ac1c9f2fb",
+  "ascii_count": 19,
+  "utf16_count": 0,
+  "ascii": [
+    "#separator \\x09",
+    "#fields",
+    "id.orig_h",
+    "id.orig_p",
+    "id.resp_h",
+    "id.resp_p",
+    "proto",
+    "#types",
+    "time",
+    "string",
+    "addr",
+    "port",
+    "addr",
+    "port",
+    "enum",
+    "1798365601.000000",
+    "10.0.0.5",
+    "50000",
+    "203.0.113.99"
+  ],
+  "utf16": []
+}

@@ -1,0 +1,7 @@
+203.0.113.99
+d41d8cd98f00b204e9800998ecf8427e
+evil.example.com
+http://evil.example.com/stage2
+http://schemas.microsoft.com/win/2004/08/events/event
+https://evil.example.com/payload.bin
+schemas.microsoft.com

@@ -1,0 +1,17 @@
+{
+  "file": "memory-sample.raw",
+  "size_bytes": 281,
+  "sha256": "8bde50c0700ea56f0e684f20ea6d645a9c126bb29089946ba38bc284c5621558",
+  "ascii_count": 5,
+  "utf16_count": 1,
+  "ascii": [
+    "mimikatz sekurlsa::logonpasswords",
+    "vssadmin delete shadows /all /quiet",
+    "Your files have been encrypted",
+    "evil.example.com 203.0.113.99 hxxps://evil.example.com/payload.bin",
+    "d41d8cd98f00b204e9800998ecf8427e"
+  ],
+  "utf16": [
+    "powershell -enc SQBFAFgA"
+  ]
+}

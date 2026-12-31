@@ -1,0 +1,77 @@
+{
+  "source": "pslist.json",
+  "rows": 5,
+  "processes": [
+    {
+      "name": "System",
+      "cmdline": "",
+      "pid": 4,
+      "raw": {
+        "PID": 4,
+        "ImageFileName": "System",
+        "CmdLine": ""
+      }
+    },
+    {
+      "name": "powershell.exe",
+      "cmdline": "powershell -enc SQBFAFgA",
+      "pid": 1234,
+      "raw": {
+        "PID": 1234,
+        "ImageFileName": "powershell.exe",
+        "CmdLine": "powershell -enc SQBFAFgA"
+      }
+    },
+    {
+      "name": "rundll32.exe",
+      "cmdline": "rundll32 comsvcs.dll, MiniDump 624 lsass.dmp full",
+      "pid": 2222,
+      "raw": {
+        "PID": 2222,
+        "ImageFileName": "rundll32.exe",
+        "CmdLine": "rundll32 comsvcs.dll, MiniDump 624 lsass.dmp full"
+      }
+    },
+    {
+      "name": "mimikatz.exe",
+      "cmdline": "mimikatz sekurlsa::logonpasswords",
+      "pid": 3300,
+      "raw": {
+        "PID": 3300,
+        "ImageFileName": "mimikatz.exe",
+        "CmdLine": "mimikatz sekurlsa::logonpasswords"
+      }
+    }
+  ],
+  "network": [
+    {
+      "Proto": "TCP",
+      "LocalAddr": "10.0.0.5",
+      "ForeignAddr": "203.0.113.99",
+      "ForeignPort": 4444
+    }
+  ],
+  "alerts": [
+    {
+      "pid": 1234,
+      "name": "powershell.exe",
+      "cmdline": "powershell -enc SQBFAFgA",
+      "reason": "encoded PowerShell",
+      "severity": "HIGH"
+    },
+    {
+      "pid": 2222,
+      "name": "rundll32.exe",
+      "cmdline": "rundll32 comsvcs.dll, MiniDump 624 lsass.dmp full",
+      "reason": "LSASS dump via comsvcs",
+      "severity": "HIGH"
+    },
+    {
+      "pid": 3300,
+      "name": "mimikatz.exe",
+      "cmdline": "mimikatz sekurlsa::logonpasswords",
+      "reason": "credential dumping tooling",
+      "severity": "HIGH"
+    }
+  ]
+}

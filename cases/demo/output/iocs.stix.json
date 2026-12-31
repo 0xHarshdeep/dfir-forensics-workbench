@@ -1,0 +1,100 @@
+{
+  "type": "bundle",
+  "id": "bundle--20261231072839",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "ipv4-addr",
+      "spec_version": "2.1",
+      "id": "ipv4-addr--3d9119d5-0000-4000-8000-000000000000",
+      "created": "2026-12-31T07:28:39.000Z",
+      "modified": "2026-12-31T07:28:39.000Z",
+      "x_ioc_type": "ipv4",
+      "value": "203.0.113.99"
+    },
+    {
+      "type": "url",
+      "spec_version": "2.1",
+      "id": "url--7c50bee3-0000-4000-8000-000000000001",
+      "created": "2026-12-31T07:28:39.000Z",
+      "modified": "2026-12-31T07:28:39.000Z",
+      "x_ioc_type": "url",
+      "value": "http://evil.example.com/stage2"
+    },
+    {
+      "type": "domain-name",
+      "spec_version": "2.1",
+      "id": "domain-name--5adcfda7-0000-4000-8000-000000000002",
+      "created": "2026-12-31T07:28:39.000Z",
+      "modified": "2026-12-31T07:28:39.000Z",
+      "x_ioc_type": "domain",
+      "value": "evil.example.com"
+    },
+    {
+      "type": "ipv4-addr",
+      "spec_version": "2.1",
+      "id": "ipv4-addr--3d9119d5-0000-4000-8000-000000000003",
+      "created": "2026-12-31T07:28:39.000Z",
+      "modified": "2026-12-31T07:28:39.000Z",
+      "x_ioc_type": "ipv4",
+      "value": "203.0.113.99"
+    },
+    {
+      "type": "url",
+      "spec_version": "2.1",
+      "id": "url--28729bb5-0000-4000-8000-000000000004",
+      "created": "2026-12-31T07:28:39.000Z",
+      "modified": "2026-12-31T07:28:39.000Z",
+      "x_ioc_type": "url",
+      "value": "http://schemas.microsoft.com/win/2004/08/events/event"
+    },
+    {
+      "type": "domain-name",
+      "spec_version": "2.1",
+      "id": "domain-name--98edc0c8-0000-4000-8000-000000000005",
+      "created": "2026-12-31T07:28:39.000Z",
+      "modified": "2026-12-31T07:28:39.000Z",
+      "x_ioc_type": "domain",
+      "value": "schemas.microsoft.com"
+    },
+    {
+      "type": "file",
+      "spec_version": "2.1",
+      "id": "file--c4d39638-0000-4000-8000-000000000006",
+      "created": "2026-12-31T07:28:39.000Z",
+      "modified": "2026-12-31T07:28:39.000Z",
+      "x_ioc_type": "md5",
+      "value": "d41d8cd98f00b204e9800998ecf8427e",
+      "hashes": {
+        "MD5": "d41d8cd98f00b204e9800998ecf8427e"
+      }
+    },
+    {
+      "type": "ipv4-addr",
+      "spec_version": "2.1",
+      "id": "ipv4-addr--3d9119d5-0000-4000-8000-000000000007",
+      "created": "2026-12-31T07:28:39.000Z",
+      "modified": "2026-12-31T07:28:39.000Z",
+      "x_ioc_type": "ipv4",
+      "value": "203.0.113.99"
+    },
+    {
+      "type": "url",
+      "spec_version": "2.1",
+      "id": "url--7d2b3df7-0000-4000-8000-000000000008",
+      "created": "2026-12-31T07:28:39.000Z",
+      "modified": "2026-12-31T07:28:39.000Z",
+      "x_ioc_type": "url",
+      "value": "https://evil.example.com/payload.bin"
+    },
+    {
+      "type": "domain-name",
+      "spec_version": "2.1",
+      "id": "domain-name--5adcfda7-0000-4000-8000-000000000009",
+      "created": "2026-12-31T07:28:39.000Z",
+      "modified": "2026-12-31T07:28:39.000Z",
+      "x_ioc_type": "domain",
+      "value": "evil.example.com"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Timestamp,Filename,User,Action
+2026-12-27 10:00:01,payload.bin,alice,create
+2026-12-27 10:00:03,shadow_copy_delete,bob,execute

@@ -1,0 +1,64 @@
+[
+  {
+    "file": "audit.log",
+    "matches": []
+  },
+  {
+    "file": "conn.log",
+    "matches": []
+  },
+  {
+    "file": "events.xml",
+    "matches": [
+      {
+        "rule": "Encoded_PowerShell",
+        "meta": {
+          "description": "PowerShell encoded command / download cradle",
+          "author": "DFIR Workbench",
+          "severity": "medium"
+        },
+        "strings": [
+          "$enc"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "memory-sample.raw",
+    "matches": [
+      {
+        "rule": "Ransomware_Generic",
+        "meta": {
+          "description": "Ransomware / credential-dump strings (T1486, T1003)",
+          "author": "DFIR Workbench",
+          "severity": "high"
+        },
+        "strings": [
+          "$ransom_note",
+          "$vss_delete",
+          "$mimikatz",
+          "$sekurlsa"
+        ]
+      },
+      {
+        "rule": "Encoded_PowerShell",
+        "meta": {
+          "description": "PowerShell encoded command / download cradle",
+          "author": "DFIR Workbench",
+          "severity": "medium"
+        },
+        "strings": [
+          "$enc_wide"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "mft.csv",
+    "matches": []
+  },
+  {
+    "file": "sysmon.jsonl",
+    "matches": []
+  }
+]

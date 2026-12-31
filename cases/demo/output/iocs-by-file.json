@@ -1,0 +1,120 @@
+[
+  {
+    "file": "audit.log",
+    "count": 3,
+    "iocs": {
+      "hashes": {},
+      "ips": [
+        "203.0.113.99"
+      ],
+      "ipv4": [
+        "203.0.113.99"
+      ],
+      "ipv6": [],
+      "urls": [
+        "http://evil.example.com/stage2"
+      ],
+      "domains": [
+        "evil.example.com"
+      ],
+      "emails": [],
+      "cves": [],
+      "count": 3
+    }
+  },
+  {
+    "file": "conn.log",
+    "count": 1,
+    "iocs": {
+      "hashes": {},
+      "ips": [
+        "203.0.113.99"
+      ],
+      "ipv4": [
+        "203.0.113.99"
+      ],
+      "ipv6": [],
+      "urls": [],
+      "domains": [],
+      "emails": [],
+      "cves": [],
+      "count": 1
+    }
+  },
+  {
+    "file": "events.xml",
+    "count": 2,
+    "iocs": {
+      "hashes": {},
+      "ips": [],
+      "ipv4": [],
+      "ipv6": [],
+      "urls": [
+        "http://schemas.microsoft.com/win/2004/08/events/event"
+      ],
+      "domains": [
+        "schemas.microsoft.com"
+      ],
+      "emails": [],
+      "cves": [],
+      "count": 2
+    }
+  },
+  {
+    "file": "memory-sample.raw",
+    "count": 4,
+    "iocs": {
+      "hashes": {
+        "md5": [
+          "d41d8cd98f00b204e9800998ecf8427e"
+        ]
+      },
+      "ips": [
+        "203.0.113.99"
+      ],
+      "ipv4": [
+        "203.0.113.99"
+      ],
+      "ipv6": [],
+      "urls": [
+        "https://evil.example.com/payload.bin"
+      ],
+      "domains": [
+        "evil.example.com"
+      ],
+      "emails": [],
+      "cves": [],
+      "count": 4
+    }
+  },
+  {
+    "file": "mft.csv",
+    "count": 0,
+    "iocs": {
+      "hashes": {},
+      "ips": [],
+      "ipv4": [],
+      "ipv6": [],
+      "urls": [],
+      "domains": [],
+      "emails": [],
+      "cves": [],
+      "count": 0
+    }
+  },
+  {
+    "file": "sysmon.jsonl",
+    "count": 0,
+    "iocs": {
+      "hashes": {},
+      "ips": [],
+      "ipv4": [],
+      "ipv6": [],
+      "urls": [],
+      "domains": [],
+      "emails": [],
+      "cves": [],
+      "count": 0
+    }
+  }
+]

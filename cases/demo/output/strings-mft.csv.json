@@ -1,0 +1,13 @@
+{
+  "file": "mft.csv",
+  "size_bytes": 127,
+  "sha256": "8d90ee5cab64ccbd4ab76835e3ffab88a4b8c1ae0c57b333e34b71547e3fab94",
+  "ascii_count": 3,
+  "utf16_count": 0,
+  "ascii": [
+    "Timestamp,Filename,User,Action",
+    "2026-12-27 10:00:01,payload.bin,alice,create",
+    "2026-12-27 10:00:03,shadow_copy_delete,bob,execute"
+  ],
+  "utf16": []
+}

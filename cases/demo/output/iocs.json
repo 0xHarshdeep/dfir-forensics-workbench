@@ -1,0 +1,31 @@
+{
+  "iocs": {
+    "hashes": {
+      "md5": [
+        "d41d8cd98f00b204e9800998ecf8427e"
+      ]
+    },
+    "ips": [
+      "203.0.113.99"
+    ],
+    "ipv4": [
+      "203.0.113.99"
+    ],
+    "ipv6": [],
+    "urls": [
+      "http://evil.example.com/stage2",
+      "http://schemas.microsoft.com/win/2004/08/events/event",
+      "https://evil.example.com/payload.bin"
+    ],
+    "domains": [
+      "evil.example.com",
+      "schemas.microsoft.com"
+    ],
+    "emails": [],
+    "cves": [],
+    "count": 7
+  },
+  "vt": {},
+  "abuse": {},
+  "errors": []
+}
